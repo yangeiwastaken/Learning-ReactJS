@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from "react-router-dom"
+import './all.css'
 
 function FirstPage(){
     const [message, setMessage] = useState("This is my first React Page")
@@ -14,12 +15,30 @@ function FirstPage(){
     }
 
     return (
-        <div>
+        <div className='main-content'>
             <title>First Page</title>
             <h1>{message}</h1>
-            <button onClick={handleToggleTest}>Change Text</button>
-            <button onClick={handleToggleTest}>Change Text</button>
-            <button onClick={() => navigate("/SecondPage")}>Go to Second Page</button>
+            
+            <div style={{ 
+                display: 'flex', 
+                gap: '16px', 
+                flexWrap: 'wrap', 
+                justifyContent: 'center',
+                marginTop: '20px'
+            }}>
+                <button className="btn-primary" onClick={handleToggleTest}>
+                    Change Text
+                </button>
+                <button className="btn-primary" onClick={handleToggleTest}>
+                    Change Text
+                </button>
+                <button className="btn-primary" onClick={() => navigate("/SecondPage")}>
+                    Go to Second Page
+                </button>
+                <button className="btn-primary" onClick={() => navigate("/ThirdPage")}>
+                    Go to Third Page
+                </button>
+            </div>
         </div>
     )
 }
