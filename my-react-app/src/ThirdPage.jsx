@@ -4,7 +4,16 @@ import './all.css';
 
 function ThirdPage(){
     const navigate = useNavigate();
+    const [name, setName] = useState("")
+    const [email, setEmail] = useState("")
+    const [message, setMessage] = useState("")
+    const [submitted, setSubmitted] = useState(false)
     
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setSubmitted(true)
+    }
+
     return (
         <div className="main-content">
             <title>Third Page</title>
@@ -23,7 +32,7 @@ function ThirdPage(){
             <h2>Form</h2>
             
             {/* Styled Form */}
-            <form className="calc-form">
+            <form className="calc-form" onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label htmlFor="name">Name</label>
                     <input
@@ -31,6 +40,8 @@ function ThirdPage(){
                         id="name"
                         type="text"
                         name="name"
+                        value={name}
+                        onChange={(e)=>setName(e.target.value)}
                         required
                     />
                 </div>
@@ -41,6 +52,8 @@ function ThirdPage(){
                         id="email"
                         type="text"
                         name="email"
+                        value={email}
+                        onChange={(e)=>setEmail(e.target.value)}
                         required
                     />
                 </div>
@@ -51,6 +64,8 @@ function ThirdPage(){
                         id="msg"
                         type="text"
                         name="msg"
+                        value={message}
+                        onChange={(e)=>setMessage(e.target.value)}
                         required
                     />
                 </div>
@@ -59,6 +74,14 @@ function ThirdPage(){
                     <button type="submit" className="btn-primary">Send</button>
                 </div>
             </form>
+            {submitted && (
+                <div>
+                    <p>Your name is: {name}</p>
+                    <p>Your email is: {email}</p>
+                    <p>Your message: {message}</p>
+                </div> 
+            )}
+            
         </div> 
     )
 }

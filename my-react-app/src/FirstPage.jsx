@@ -38,6 +38,9 @@ function FirstPage(){
                 <button className="btn-primary" onClick={() => navigate("/ThirdPage")}>
                     Go to Third Page
                 </button>
+                <button className="btn-primary" onClick={() => navigate("/Todo")}>
+                    Go to Todo List
+                </button>
             </div>
         </div>
     )
