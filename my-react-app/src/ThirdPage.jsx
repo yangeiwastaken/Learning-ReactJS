@@ -18,16 +18,6 @@ function ThirdPage(){
         <div className="main-content">
             <title>Third Page</title>
             <h1>Third Page</h1>
-            
-            {/* Navigation Buttons */}
-            <div style={{ display: 'flex', gap: '16px', marginBottom: '40px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <button className="btn-primary" onClick={() => navigate("/")}>
-                    Back to First Page
-                </button>
-                <button className="btn-primary" onClick={() => navigate("/SecondPage")}>
-                    Go to Second Page
-                </button>
-            </div>
 
             <h2>Form</h2>
             
